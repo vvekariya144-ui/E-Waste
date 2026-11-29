@@ -145,13 +145,36 @@
 
         <!-- Coverage Zone -->
         <div class="form-group">
-            <label class="form-label">Service Coverage Zone</label>
+             <label class="form-label">Service Coverage Zone (Gujarat)
             <asp:DropDownList ID="ddlCoverageZone" runat="server" CssClass="form-control">
-                <asp:ListItem>Amreli & Bhavnagar Region</asp:ListItem>
-                <asp:ListItem>Rajkot & Jamnagar Region</asp:ListItem>
-                <asp:ListItem>Ahmedabad & Vadodara Region</asp:ListItem>
-                <asp:ListItem>Surat & South Gujarat Region</asp:ListItem>
+                <asp:ListItem Value="">-- Select Gujarat City / Zone --</asp:ListItem>
+                <asp:ListItem Value="Ahmedabad">Ahmedabad</asp:ListItem>
+                <asp:ListItem Value="Amreli">Amreli</asp:ListItem>
+                <asp:ListItem Value="Anand">Anand</asp:ListItem>
+                <asp:ListItem Value="Bharuch">Bharuch</asp:ListItem>
+                <asp:ListItem Value="Bhavnagar">Bhavnagar</asp:ListItem>
+                <asp:ListItem Value="Bhuj">Bhuj</asp:ListItem>
+                <asp:ListItem Value="Botad">Botad</asp:ListItem>
+                <asp:ListItem Value="Dahod">Dahod</asp:ListItem>
+                <asp:ListItem Value="Gandhinagar">Gandhinagar</asp:ListItem>
+                <asp:ListItem Value="Jamnagar">Jamnagar</asp:ListItem>
+                <asp:ListItem Value="Junagadh">Junagadh</asp:ListItem>
+                <asp:ListItem Value="Mehsana">Mehsana</asp:ListItem>
+                <asp:ListItem Value="Morbi">Morbi</asp:ListItem>
+                <asp:ListItem Value="Nadiad">Nadiad</asp:ListItem>
+                <asp:ListItem Value="Navsari">Navsari</asp:ListItem>
+                <asp:ListItem Value="Palanpur">Palanpur</asp:ListItem>
+                <asp:ListItem Value="Porbandar">Porbandar</asp:ListItem>
+                <asp:ListItem Value="Rajkot">Rajkot</asp:ListItem>
+                <asp:ListItem Value="Surat">Surat</asp:ListItem>
+                <asp:ListItem Value="Surendranagar">Surendranagar</asp:ListItem>
+                <asp:ListItem Value="Vadodara">Vadodara</asp:ListItem>
+                <asp:ListItem Value="Valsad">Valsad</asp:ListItem>
+                <asp:ListItem Value="Vapi">Vapi</asp:ListItem>
+                <asp:ListItem Value="Veraval">Veraval</asp:ListItem>
             </asp:DropDownList>
+            <asp:RequiredFieldValidator ID="rfvCoverageZone" runat="server" ControlToValidate="ddlCoverageZone" InitialValue=""
+                ErrorMessage="Please select a Gujarat coverage city/zone." CssClass="val-error" Display="Dynamic" ValidationGroup="vgAddRecycler"></asp:RequiredFieldValidator>
         </div>
 
         <!-- Contact Email -->
@@ -166,8 +189,8 @@
         <div class="form-group">
             <label class="form-label">Verification Status</label>
             <asp:DropDownList ID="ddlStatus" runat="server" CssClass="form-control">
-                <asp:ListItem>Verified & Active (Ready for Job Assignment)</asp:ListItem>
-                <asp:ListItem>Pending Document Audit (In Review)</asp:ListItem>
+                 <asp:ListItem Value="Verified">Verified & Active (Ready for Job Assignment)</asp:ListItem>
+                <asp:ListItem Value="In Review">Pending Document Audit (In Review)</asp:ListItem>
             </asp:DropDownList>
         </div>
 
