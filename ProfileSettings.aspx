@@ -282,11 +282,67 @@
                         </div>
                         <div class="form-group">
                             <label class="form-label">Phone Number</label>
-                            <asp:TextBox ID="txtProfilePhone" runat="server" CssClass="form-control" Text="+91 6351137060"></asp:TextBox>
+                            <asp:TextBox ID="txtProfilePhone" runat="server" CssClass="form-control" MaxLength="10" placeholder="10-digit mobile number"></asp:TextBox>
+                            <asp:RequiredFieldValidator ID="rfvProfilePhone" runat="server" ControlToValidate="txtProfilePhone" 
+                                ErrorMessage="Phone number is required." CssClass="val-error" Display="Dynamic" ValidationGroup="vgPersonal"></asp:RequiredFieldValidator>
+                            <asp:RegularExpressionValidator ID="revProfilePhone" runat="server" ControlToValidate="txtProfilePhone"
+                                ValidationExpression="^\d{10}$" ErrorMessage="Please enter a valid 10-digit mobile number." 
+                                CssClass="val-error" Display="Dynamic" ValidationGroup="vgPersonal"></asp:RegularExpressionValidator>
                         </div>
                         <div class="form-group">
                             <label class="form-label">Default Pickup Address</label>
-                            <asp:TextBox ID="txtProfileAddress" runat="server" CssClass="form-control" Text="B-50, Shiv Residency, Liliya Road, Amreli - 365601"></asp:TextBox>
+                            <asp:TextBox ID="txtProfileAddress" runat="server" CssClass="form-control" placeholder="House / Street Address"></asp:TextBox>
+                            <asp:RequiredFieldValidator ID="rfvProfileAddress" runat="server" ControlToValidate="txtProfileAddress" 
+                                ErrorMessage="Address is required." CssClass="val-error" Display="Dynamic" ValidationGroup="vgPersonal"></asp:RequiredFieldValidator>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">State</label>
+                            <asp:DropDownList ID="ddlProfileState" runat="server" CssClass="form-control">
+                                <asp:ListItem Value="Gujarat" Selected="True">Gujarat</asp:ListItem>
+                            </asp:DropDownList>
+                            <asp:RequiredFieldValidator ID="rfvProfileState" runat="server" ControlToValidate="ddlProfileState" InitialValue=""
+                                ErrorMessage="State is required." CssClass="val-error" Display="Dynamic" ValidationGroup="vgPersonal"></asp:RequiredFieldValidator>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">City</label>
+                            <asp:DropDownList ID="ddlProfileCity" runat="server" CssClass="form-control">
+                                <asp:ListItem Value="">-- Select City --</asp:ListItem>
+                                <asp:ListItem Value="Ahmedabad">Ahmedabad</asp:ListItem>
+                                <asp:ListItem Value="Amreli">Amreli</asp:ListItem>
+                                <asp:ListItem Value="Anand">Anand</asp:ListItem>
+                                <asp:ListItem Value="Bharuch">Bharuch</asp:ListItem>
+                                <asp:ListItem Value="Bhavnagar">Bhavnagar</asp:ListItem>
+                                <asp:ListItem Value="Bhuj">Bhuj</asp:ListItem>
+                                <asp:ListItem Value="Botad">Botad</asp:ListItem>
+                                <asp:ListItem Value="Dahod">Dahod</asp:ListItem>
+                                <asp:ListItem Value="Gandhinagar">Gandhinagar</asp:ListItem>
+                                <asp:ListItem Value="Jamnagar">Jamnagar</asp:ListItem>
+                                <asp:ListItem Value="Junagadh">Junagadh</asp:ListItem>
+                                <asp:ListItem Value="Mehsana">Mehsana</asp:ListItem>
+                                <asp:ListItem Value="Morbi">Morbi</asp:ListItem>
+                                <asp:ListItem Value="Nadiad">Nadiad</asp:ListItem>
+                                <asp:ListItem Value="Navsari">Navsari</asp:ListItem>
+                                <asp:ListItem Value="Palanpur">Palanpur</asp:ListItem>
+                                <asp:ListItem Value="Porbandar">Porbandar</asp:ListItem>
+                                <asp:ListItem Value="Rajkot">Rajkot</asp:ListItem>
+                                <asp:ListItem Value="Surat">Surat</asp:ListItem>
+                                <asp:ListItem Value="Surendranagar">Surendranagar</asp:ListItem>
+                                <asp:ListItem Value="Vadodara">Vadodara</asp:ListItem>
+                                <asp:ListItem Value="Valsad">Valsad</asp:ListItem>
+                                <asp:ListItem Value="Vapi">Vapi</asp:ListItem>
+                                <asp:ListItem Value="Veraval">Veraval</asp:ListItem>
+                            </asp:DropDownList>
+                            <asp:RequiredFieldValidator ID="rfvProfileCity" runat="server" ControlToValidate="ddlProfileCity" InitialValue=""
+                                ErrorMessage="Please select your city." CssClass="val-error" Display="Dynamic" ValidationGroup="vgPersonal"></asp:RequiredFieldValidator>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Pincode</label>
+                            <asp:TextBox ID="txtProfilePincode" runat="server" CssClass="form-control" MaxLength="6" placeholder="6-digit pincode"></asp:TextBox>
+                            <asp:RequiredFieldValidator ID="rfvProfilePincode" runat="server" ControlToValidate="txtProfilePincode" 
+                                ErrorMessage="Pincode is required." CssClass="val-error" Display="Dynamic" ValidationGroup="vgPersonal"></asp:RequiredFieldValidator>
+                            <asp:RegularExpressionValidator ID="revProfilePincode" runat="server" ControlToValidate="txtProfilePincode"
+                                ValidationExpression="^\d{6}$" ErrorMessage="Please enter a valid 6-digit pincode." 
+                                CssClass="val-error" Display="Dynamic" ValidationGroup="vgPersonal"></asp:RegularExpressionValidator>
                         </div>
                     </div>
                     <asp:Button ID="btnSavePersonal" runat="server" Text="SAVE CHANGES" CssClass="btn-save-dark" ValidationGroup="vgPersonal" OnClick="btnSavePersonal_Click" />
