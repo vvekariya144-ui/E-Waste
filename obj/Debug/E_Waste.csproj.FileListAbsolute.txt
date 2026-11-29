@@ -1,0 +1,2 @@
+C:\.net\E_Waste\obj\Debug\E_Waste.csproj.AssemblyReference.cache
+C:\.net\E_Waste\obj\Debug\E_Waste.csproj.CoreCompileInputs.cache
