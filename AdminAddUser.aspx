@@ -157,13 +157,87 @@
                 CssClass="val-error" Display="Dynamic" ValidationGroup="vgAddUser"></asp:RegularExpressionValidator>
         </div>
 
+     <!-- Gender -->
+        <div class="form-group">
+            <label class="form-label">Gender</label>
+            <asp:RadioButtonList ID="rblAddGender" runat="server" RepeatDirection="Horizontal" CellPadding="10" style="font-size:14px; color:#374151;">
+                <asp:ListItem Value="Male">Male</asp:ListItem>
+                <asp:ListItem Value="Female">Female</asp:ListItem>
+            </asp:RadioButtonList>
+            <asp:RequiredFieldValidator ID="rfvAddGender" runat="server" ControlToValidate="rblAddGender" 
+                ErrorMessage="Please select gender." CssClass="val-error" Display="Dynamic" ValidationGroup="vgAddUser"></asp:RequiredFieldValidator>
+        </div>
+
+        <!-- Address -->
+        <div class="form-group">
+            <label class="form-label">Address</label>
+            <asp:TextBox ID="txtAddAddress" runat="server" CssClass="form-control" placeholder="Enter house/street address"></asp:TextBox>
+            <asp:RequiredFieldValidator ID="rfvAddAddress" runat="server" ControlToValidate="txtAddAddress" 
+                ErrorMessage="Address is required." CssClass="val-error" Display="Dynamic" ValidationGroup="vgAddUser"></asp:RequiredFieldValidator>
+        </div>
+
+        <!-- State -->
+        <div class="form-group">
+            <label class="form-label">State</label>
+            <asp:DropDownList ID="ddlAddState" runat="server" CssClass="form-control">
+                <asp:ListItem Value="Gujarat" Selected="True">Gujarat</asp:ListItem>
+            </asp:DropDownList>
+            <asp:RequiredFieldValidator ID="rfvAddState" runat="server" ControlToValidate="ddlAddState" InitialValue=""
+                ErrorMessage="State is required." CssClass="val-error" Display="Dynamic" ValidationGroup="vgAddUser"></asp:RequiredFieldValidator>
+        </div>
+
+ <!-- City & Pincode -->
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+            <div class="form-group">
+                <label class="form-label">City</label>
+                <asp:DropDownList ID="ddlAddCity" runat="server" CssClass="form-control">
+                    <asp:ListItem Value="">-- Select City --</asp:ListItem>
+                    <asp:ListItem Value="Ahmedabad">Ahmedabad</asp:ListItem>
+                    <asp:ListItem Value="Amreli">Amreli</asp:ListItem>
+                    <asp:ListItem Value="Anand">Anand</asp:ListItem>
+                    <asp:ListItem Value="Bharuch">Bharuch</asp:ListItem>
+                    <asp:ListItem Value="Bhavnagar">Bhavnagar</asp:ListItem>
+                    <asp:ListItem Value="Bhuj">Bhuj</asp:ListItem>
+                    <asp:ListItem Value="Botad">Botad</asp:ListItem>
+                    <asp:ListItem Value="Dahod">Dahod</asp:ListItem>
+                    <asp:ListItem Value="Gandhinagar">Gandhinagar</asp:ListItem>
+                    <asp:ListItem Value="Jamnagar">Jamnagar</asp:ListItem>
+                    <asp:ListItem Value="Junagadh">Junagadh</asp:ListItem>
+                    <asp:ListItem Value="Mehsana">Mehsana</asp:ListItem>
+                    <asp:ListItem Value="Morbi">Morbi</asp:ListItem>
+                    <asp:ListItem Value="Nadiad">Nadiad</asp:ListItem>
+                    <asp:ListItem Value="Navsari">Navsari</asp:ListItem>
+                    <asp:ListItem Value="Palanpur">Palanpur</asp:ListItem>
+                    <asp:ListItem Value="Porbandar">Porbandar</asp:ListItem>
+                    <asp:ListItem Value="Rajkot">Rajkot</asp:ListItem>
+                    <asp:ListItem Value="Surat">Surat</asp:ListItem>
+                    <asp:ListItem Value="Surendranagar">Surendranagar</asp:ListItem>
+                    <asp:ListItem Value="Vadodara">Vadodara</asp:ListItem>
+                    <asp:ListItem Value="Valsad">Valsad</asp:ListItem>
+                    <asp:ListItem Value="Vapi">Vapi</asp:ListItem>
+                    <asp:ListItem Value="Veraval">Veraval</asp:ListItem>
+                </asp:DropDownList>
+                <asp:RequiredFieldValidator ID="rfvAddCity" runat="server" ControlToValidate="ddlAddCity" InitialValue=""
+                    ErrorMessage="Please select city." CssClass="val-error" Display="Dynamic" ValidationGroup="vgAddUser"></asp:RequiredFieldValidator>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Pincode</label>
+                <asp:TextBox ID="txtAddPincode" runat="server" CssClass="form-control" MaxLength="6" placeholder="6-digit pincode" onkeypress="return isNumberKey(event);"></asp:TextBox>
+                <asp:RequiredFieldValidator ID="rfvAddPincode" runat="server" ControlToValidate="txtAddPincode" 
+                    ErrorMessage="Pincode is required." CssClass="val-error" Display="Dynamic" ValidationGroup="vgAddUser"></asp:RequiredFieldValidator>
+                <asp:RegularExpressionValidator ID="revAddPincode" runat="server" ControlToValidate="txtAddPincode"
+                    ValidationExpression="^\d{6}$" ErrorMessage="Please enter a valid 6-digit pincode." 
+                    CssClass="val-error" Display="Dynamic" ValidationGroup="vgAddUser"></asp:RegularExpressionValidator>
+            </div>
+        </div>
+
         <!-- Account Role -->
         <div class="form-group">
             <label class="form-label">Account Role</label>
             <asp:DropDownList ID="ddlRole" runat="server" CssClass="form-control">
-                <asp:ListItem>User (Standard Residential Account)</asp:ListItem>
-                <asp:ListItem>Recycler Partner (Processing Facility)</asp:ListItem>
-                <asp:ListItem>System Admin (Superuser Privileges)</asp:ListItem>
+                 <asp:ListItem Value="User">User (Standard Residential Account)</asp:ListItem>
+                <asp:ListItem Value="Recycler">Recycler Partner (Processing Facility)</asp:ListItem>
+                <asp:ListItem Value="Admin">System Admin (Superuser Privileges)</asp:ListItem>
             </asp:DropDownList>
         </div>
 
