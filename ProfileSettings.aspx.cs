@@ -29,17 +29,28 @@ namespace E_Waste
             using (SqlConnection con = new SqlConnection(cs))
             {
                 con.Open();
-                SqlCommand cmd = new SqlCommand("SELECT Fullname, Email, Phonenumber, Address FROM Users WHERE Id = @Id", con);
+                SqlCommand cmd = new SqlCommand("SELECT Fullname, Email, Phonenumber, Address, State, City, Pincode FROM Users WHERE Id = @Id", con);
                 cmd.Parameters.AddWithValue("@Id", userId);
                 SqlDataReader dr = cmd.ExecuteReader();
                 if (dr.Read())
                 {
+                    string city = dr["City"] != DBNull.Value ? dr["City"].ToString() : "";
+                    string state = dr["State"] != DBNull.Value && !string.IsNullOrEmpty(dr["State"].ToString()) ? dr["State"].ToString() : "Gujarat";
+
                     lblProfileHeaderName.Text = dr["Fullname"].ToString();
-                    lblProfileHeaderSub.Text = dr["Email"].ToString();
+                    lblProfileHeaderSub.Text = dr["Email"].ToString() + (string.IsNullOrEmpty(city) ? "" : " • " + city + ", " + state);
                     txtProfileName.Text = dr["Fullname"].ToString();
                     txtProfileEmail.Text = dr["Email"].ToString();
                     txtProfilePhone.Text = dr["Phonenumber"] != DBNull.Value ? dr["Phonenumber"].ToString() : "";
                     txtProfileAddress.Text = dr["Address"] != DBNull.Value ? dr["Address"].ToString() : "";
+
+                    if (ddlProfileState.Items.FindByValue(state) != null)
+                        ddlProfileState.SelectedValue = state;
+
+                    if (ddlProfileCity.Items.FindByValue(city) != null)
+                        ddlProfileCity.SelectedValue = city;
+
+                    txtProfilePincode.Text = dr["Pincode"] != DBNull.Value ? dr["Pincode"].ToString() : "";
                 }
                 dr.Close();
             }
@@ -53,17 +64,22 @@ namespace E_Waste
                 using (SqlConnection con = new SqlConnection(cs))
                 {
                     con.Open();
-                    SqlCommand cmd = new SqlCommand("UPDATE Users SET Fullname = @Fullname, Email = @Email, Phonenumber = @Phone, Address = @Address WHERE Id = @Id", con);
+                    SqlCommand cmd = new SqlCommand("UPDATE Users SET Fullname = @Fullname, Email = @Email, Phonenumber = @Phone, Address = @Address, State = @State, City = @City, Pincode = @Pincode WHERE Id = @Id", con);
                     cmd.Parameters.AddWithValue("@Fullname", txtProfileName.Text.Trim());
                     cmd.Parameters.AddWithValue("@Email", txtProfileEmail.Text.Trim());
                     cmd.Parameters.AddWithValue("@Phone", txtProfilePhone.Text.Trim());
                     cmd.Parameters.AddWithValue("@Address", txtProfileAddress.Text.Trim());
+                    cmd.Parameters.AddWithValue("@State", ddlProfileState.SelectedValue);
+                    cmd.Parameters.AddWithValue("@City", ddlProfileCity.SelectedValue);
+                    cmd.Parameters.AddWithValue("@Pincode", txtProfilePincode.Text.Trim());
                     cmd.Parameters.AddWithValue("@Id", userId);
                     cmd.ExecuteNonQuery();
                 }
 
                 Session["UserName"] = txtProfileName.Text.Trim();
                 Session["UserEmail"] = txtProfileEmail.Text.Trim();
+                lblProfileHeaderName.Text = txtProfileName.Text.Trim();
+                lblProfileHeaderSub.Text = txtProfileEmail.Text.Trim() + " • " + ddlProfileCity.SelectedValue + ", " + ddlProfileState.SelectedValue;
                 ClientScript.RegisterStartupScript(this.GetType(), "alert", "alert('Profile updated successfully!');", true);
             }
         }
