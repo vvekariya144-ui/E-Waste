@@ -190,6 +190,68 @@
                     ErrorMessage="Please select your gender." CssClass="val-error" Display="Dynamic" ValidationGroup="vgRegister"></asp:RequiredFieldValidator>
             </div>
 
+            <!-- Address -->
+            <div class="form-group">
+                <label class="form-label">Address</label>
+                <asp:TextBox ID="txtAddress" runat="server" CssClass="form-control" placeholder="Enter your house/street address"></asp:TextBox>
+                <asp:RequiredFieldValidator ID="rfvAddress" runat="server" ControlToValidate="txtAddress" 
+                    ErrorMessage="Address is required." CssClass="val-error" Display="Dynamic" ValidationGroup="vgRegister"></asp:RequiredFieldValidator>
+            </div>
+
+            <!-- State, City & Pincode -->
+            <div class="form-group">
+                <label class="form-label">State</label>
+                <asp:DropDownList ID="ddlState" runat="server" CssClass="form-control">
+                    <asp:ListItem Value="Gujarat" Selected="True">Gujarat</asp:ListItem>
+                </asp:DropDownList>
+                <asp:RequiredFieldValidator ID="rfvState" runat="server" ControlToValidate="ddlState" InitialValue=""
+                    ErrorMessage="State is required." CssClass="val-error" Display="Dynamic" ValidationGroup="vgRegister"></asp:RequiredFieldValidator>
+            </div>
+
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+                <div class="form-group">
+                    <label class="form-label">City</label>
+                    <asp:DropDownList ID="ddlCity" runat="server" CssClass="form-control">
+                        <asp:ListItem Value="">-- Select City --</asp:ListItem>
+                        <asp:ListItem Value="Ahmedabad">Ahmedabad</asp:ListItem>
+                        <asp:ListItem Value="Amreli">Amreli</asp:ListItem>
+                        <asp:ListItem Value="Anand">Anand</asp:ListItem>
+                        <asp:ListItem Value="Bharuch">Bharuch</asp:ListItem>
+                        <asp:ListItem Value="Bhavnagar">Bhavnagar</asp:ListItem>
+                        <asp:ListItem Value="Bhuj">Bhuj</asp:ListItem>
+                        <asp:ListItem Value="Botad">Botad</asp:ListItem>
+                        <asp:ListItem Value="Dahod">Dahod</asp:ListItem>
+                        <asp:ListItem Value="Gandhinagar">Gandhinagar</asp:ListItem>
+                        <asp:ListItem Value="Jamnagar">Jamnagar</asp:ListItem>
+                        <asp:ListItem Value="Junagadh">Junagadh</asp:ListItem>
+                        <asp:ListItem Value="Mehsana">Mehsana</asp:ListItem>
+                        <asp:ListItem Value="Morbi">Morbi</asp:ListItem>
+                        <asp:ListItem Value="Nadiad">Nadiad</asp:ListItem>
+                        <asp:ListItem Value="Navsari">Navsari</asp:ListItem>
+                        <asp:ListItem Value="Palanpur">Palanpur</asp:ListItem>
+                        <asp:ListItem Value="Porbandar">Porbandar</asp:ListItem>
+                        <asp:ListItem Value="Rajkot">Rajkot</asp:ListItem>
+                        <asp:ListItem Value="Surat">Surat</asp:ListItem>
+                        <asp:ListItem Value="Surendranagar">Surendranagar</asp:ListItem>
+                        <asp:ListItem Value="Vadodara">Vadodara</asp:ListItem>
+                        <asp:ListItem Value="Valsad">Valsad</asp:ListItem>
+                        <asp:ListItem Value="Vapi">Vapi</asp:ListItem>
+                        <asp:ListItem Value="Veraval">Veraval</asp:ListItem>
+                    </asp:DropDownList>
+                    <asp:RequiredFieldValidator ID="rfvCity" runat="server" ControlToValidate="ddlCity" InitialValue=""
+                        ErrorMessage="Please select your city." CssClass="val-error" Display="Dynamic" ValidationGroup="vgRegister"></asp:RequiredFieldValidator>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Pincode</label>
+                    <asp:TextBox ID="txtPincode" runat="server" CssClass="form-control" MaxLength="6" placeholder="6-digit pincode" onkeypress="return isNumberKey(event);"></asp:TextBox>
+                    <asp:RequiredFieldValidator ID="rfvPincode" runat="server" ControlToValidate="txtPincode" 
+                        ErrorMessage="Pincode is required." CssClass="val-error" Display="Dynamic" ValidationGroup="vgRegister"></asp:RequiredFieldValidator>
+                    <asp:RegularExpressionValidator ID="revPincode" runat="server" ControlToValidate="txtPincode"
+                        ValidationExpression="^\d{6}$" ErrorMessage="Please enter a valid 6-digit pincode." 
+                        CssClass="val-error" Display="Dynamic" ValidationGroup="vgRegister"></asp:RegularExpressionValidator>
+                </div>
+            </div>
+
             <!-- Password -->
             <div class="form-group">
                 <label class="form-label">Password</label>
