@@ -21,6 +21,10 @@ namespace E_Waste
                 string email = txtRegEmail.Text.Trim();
                 string phone = txtPhone.Text.Trim();
                 string gender = rblGender.SelectedValue;
+                string address = txtAddress.Text.Trim();
+                string state = ddlState.SelectedValue;
+                string city = ddlCity.SelectedValue;
+                string pincode = txtPincode.Text.Trim();
                 string password = txtRegPassword.Text.Trim();
 
                 using (SqlConnection con = new SqlConnection(cs))
@@ -37,11 +41,15 @@ namespace E_Waste
                         return;
                     }
 
-                    SqlCommand cmd = new SqlCommand("INSERT INTO Users (Fullname, Email, Phonenumber, Gender, Password, Role, Status, Joineddate) VALUES (@Fullname, @Email, @Phonenumber, @Gender, @Password, @Role, @Status, GETDATE())", con);
+                    SqlCommand cmd = new SqlCommand("INSERT INTO Users (Fullname, Email, Phonenumber, Gender, Address, State, City, Pincode, Password, Role, Status, Joineddate) VALUES (@Fullname, @Email, @Phonenumber, @Gender, @Address, @State, @City, @Pincode, @Password, @Role, @Status, GETDATE())", con);
                     cmd.Parameters.AddWithValue("@Fullname", fullName);
                     cmd.Parameters.AddWithValue("@Email", email);
                     cmd.Parameters.AddWithValue("@Phonenumber", phone);
                     cmd.Parameters.AddWithValue("@Gender", gender);
+                    cmd.Parameters.AddWithValue("@Address", address);
+                    cmd.Parameters.AddWithValue("@State", state);
+                    cmd.Parameters.AddWithValue("@City", city);
+                    cmd.Parameters.AddWithValue("@Pincode", pincode);
                     cmd.Parameters.AddWithValue("@Password", password);
                     cmd.Parameters.AddWithValue("@Role", "User");
                     cmd.Parameters.AddWithValue("@Status", "Active");
