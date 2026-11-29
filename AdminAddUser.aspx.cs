@@ -34,10 +34,15 @@ namespace E_Waste
                         return;
                     }
 
-                    SqlCommand cmd = new SqlCommand("INSERT INTO Users (Fullname, Email, Phonenumber, Password, Role, Status, Joineddate) VALUES (@Fullname, @Email, @Phone, @Password, @Role, @Status, GETDATE())", con);
+                   SqlCommand cmd = new SqlCommand("INSERT INTO Users (Fullname, Email, Phonenumber, Gender, Address, State, City, Pincode, Password, Role, Status, Joineddate) VALUES (@Fullname, @Email, @Phone, @Gender, @Address, @State, @City, @Pincode, @Password, @Role, @Status, GETDATE())", con);
                     cmd.Parameters.AddWithValue("@Fullname", txtAddName.Text.Trim());
                     cmd.Parameters.AddWithValue("@Email", email);
                     cmd.Parameters.AddWithValue("@Phone", txtAddPhone.Text.Trim());
+                     cmd.Parameters.AddWithValue("@Gender", rblAddGender.SelectedValue);
+                    cmd.Parameters.AddWithValue("@Address", txtAddAddress.Text.Trim());
+                    cmd.Parameters.AddWithValue("@State", ddlAddState.SelectedValue);
+                    cmd.Parameters.AddWithValue("@City", ddlAddCity.SelectedValue);
+                    cmd.Parameters.AddWithValue("@Pincode", txtAddPincode.Text.Trim());
                     cmd.Parameters.AddWithValue("@Password", txtAddPassword.Text.Trim());
                     cmd.Parameters.AddWithValue("@Role", ddlRole.SelectedValue);
                     cmd.Parameters.AddWithValue("@Status", "Active");
